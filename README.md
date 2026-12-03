@@ -17,31 +17,34 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# Flume Samples
+# Apache Flume Samples
 
-This project contains:
-1. A sample application that sends data to Flume.
-2. A Flume instance configured to forward events to a second Flume instance.
-3. A Flume instance that is built using Spring Boot configured to forward events to a second Flume instance.
-4. A Flume instance configured to write JSON events to MongoDb. 
-5. A Flume instance that is built using Spring Boot configured to write JSON events to MongoDb.
+Sample applications showing how to send events to [Apache Flume](https://flume.apache.org/)
+and how to assemble Flume agents, either natively or with Spring Boot:
 
-In all of these cases File Channels are used to provide guaranteed delivery.
+| Sample                                                     | Description                                                   |
+|------------------------------------------------------------|---------------------------------------------------------------|
+| [`client`](client/README.md)                               | An application that sends a single event to Flume using Avro. |
+| [`native/forwarder`](native/forwarder/README.md)           | A Flume agent forwarding events to a second agent.            |
+| [`native/mongodb`](native/mongodb/README.md)               | A Flume agent writing JSON events to MongoDB.                 |
+| [`spring-boot/forwarder`](spring-boot/forwarder/README.md) | The forwarder agent, built with Spring Boot.                  |
+| [`spring-boot/mongodb`](spring-boot/mongodb/README.md)     | The MongoDB agent, built with Spring Boot.                    |
 
-To run these samples first install MongoDb. There are a couple of options to do this but on MacOS
-using homebrew works quite nicely. Once it is installed MongoDb Compass can be used to
-create a database named "Events" and a collection named "events". To fully test the
-MongoDb Sink also create an index on requestDto.id as a text field and mark it as unique.
+All agents use File Channels to provide guaranteed delivery.
 
-Once MongoDb is up and running start a Flume MongoDb instance and a Flume Forwarder instance
-using the instructions found in those projects. Finally, run the FlumeClient. The first 
-run will cause a document to be created in the events collection. If it is run again 
-a second record will NOT be created and a message will be logged in the Flume MongoDb log
-file.
+## Running the samples
 
-**NOTE:** These samples are just that. They are **NOT** intended to be used as is without
-some customization. For example, it is extremely unlikely your application will be as simple 
-as FlumeClient and your services are not likely all going to run on localhost. For that 
-reason there should be no expectation that there will ever be formal "releases" of the 
-code in this repository. However, please feel free to take the source code and modify
-it to meet your specific needs.
+1. Build the samples with `./mvnw install`.
+2. Start a MongoDB server with a database named `Events` and a collection named `events`.
+   To test duplicate detection, add a unique text index on `requestDto.id`.
+3. Start one of the MongoDB agents and one of the forwarder agents, as described in their READMEs.
+4. Run the client. It creates a document in the `events` collection;
+   running it again does not create a second document, but logs a message in the MongoDB agent.
+
+> [!NOTE]
+> These samples are a starting point, **not** production-ready code.
+> They will never be formally released: copy and adapt them to your needs.
+
+## License
+
+Apache Flume Samples is licensed under the [Apache License, Version 2.0](LICENSE.txt).
