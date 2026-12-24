@@ -27,10 +27,14 @@ mongodb:
       port: 4142
   sinks:
     mongoDbSink1:
-      mongodb.uri: mongodb://localhost:27017
+      mongodb:
+        uri: mongodb://localhost:27017
     mongoDbSink2:
-      mongodb.uri: mongodb://localhost:27017
+      mongodb:
+        uri: mongodb://localhost:27017
     mongoDbSink3:
-      mongodb.uri: mongodb://localhost:27017
+      mongodb:
+        uri: mongodb://localhost:27017
     mongoDbSink4:
-      mongodb.uri: mongodb://localhost:27017
+      mongodb:
+        uri: mongodb://localhost:27017

@@ -67,22 +67,26 @@ mongodb:
       capacity: 200000000
   sinks:
     mongoDbSink1:
-      type: org.apache.flume.sink.mongodb.MongoDbSink
+      type: mongodb
       channel: fileChannel1
-      mongodb.database: Events
-      mongodb.collection: events
+      mongodb:
+        database: Events
+        collection: events
     mongoDbSink2:
-      type: org.apache.flume.sink.mongodb.MongoDbSink
+      type: mongodb
       channel: fileChannel2
-      mongodb.database: Events
-      mongodb.collection: events
+      mongodb:
+        database: Events
+        collection: events
     mongoDbSink3:
-      type: org.apache.flume.sink.mongodb.MongoDbSink
+      type: mongodb
       channel: fileChannel3
-      mongodb.database: Events
-      mongodb.collection: events
+      mongodb:
+        database: Events
+        collection: events
     mongoDbSink4:
-      type: org.apache.flume.sink.mongodb.MongoDbSink
+      type: mongodb
       channel: fileChannel4
-      mongodb.database: Events
-      mongodb.collection: events
+      mongodb:
+        database: Events
+        collection: events
